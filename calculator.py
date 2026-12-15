@@ -55,17 +55,68 @@ for row in range(row_count):
 frame.pack()
 
 #A+B, A-B, A*B, A/B
-A = 0
+A = "0"
 operator = None
 B = None
+
+#Def statements
+
+def remove_zero_decimal(num):
+    if num % 1 == 0:
+        num = int(num)
+    return str(num)
+
+def clear_all():
+    global A, B, operator
+    A = "0"
+    operator = None
+    B = None
+
 
 def button_clicked(value):
     global right_symbols, top_symbols, label, A, B, operator
 
     if value in right_symbols:
-        pass
+        if value == "=":
+            if A is not None and operator is not None:
+                B = label["text"]
+                numA = float(A)
+                NumB = float(B)
+
+                if operator == "+":
+                    label["text"] = remove_zero_decimal(numA + NumB)
+                elif operator == "-":
+                    label["text"] = remove_zero_decimal(numA - NumB)
+                elif operator == "×":
+                    label["text"] = remove_zero_decimal(numA * NumB)
+                elif operator == "÷":
+                    label["text"] = remove_zero_decimal(numA / NumB)
+
+                clear_all() #reset A, B, operator after calculation
+
+
+        elif value in "+-×÷": #500 +, *
+            if operator is None:
+                A = label["text"]
+                operator = value
+                label["text"] = "0"
+                B = "0"
+
+                operator = value
+
     elif value in top_symbols:
-        pass
+        if value == "AC":
+            clear_all()
+            label["text"] = "0"
+
+        elif value == "+/-":
+            result = float(label["text"]) * -1
+            label["text"] = remove_zero_decimal(result)
+
+        elif value == "%":
+            result = float(label["text"]) / 100
+            label["text"] = remove_zero_decimal(result)
+
     else: #digits or .
         if value == ".":
             if "." not in label["text"]:
